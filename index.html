@@ -11,15 +11,13 @@
 <body>
 
     <section id="logoexit">
-        <div class="contaiiner">
-            <div class="row">
-                <div class="logex">
-                    <div >
-                        <img class="logopic" src="assets/movieicon.svg" alt="Logo">
-                    </div>
-                    <div class="butexit">
-                        <button class="exit_icon">X</button>
-                    </div>
+        <div class="container">
+            <div class="hrow">
+                <div class="logex"> 
+                    <img class="logopic" src="assets/movieicon.svg" alt="Logo">    
+                </div>
+                <div class="butexit">
+                    <button class="exit-btn" onclick="closeWindow()">X</button>
                 </div>
             </div>
         </div>  
@@ -29,115 +27,154 @@
     <section id="headings" class="Headings">
         <div class="container">
             <div class="row">
-                <div class="headers">
-                    <div class="heading1">
-                        <h1>Movies and Television Shows Review</h1>
-                    </div>
-                    <div class="heading2">
-                        <h2>An information service that provides artwork, 
-                            cast lists, and streaming availability for films and television shows.</h2>
-                    </div>
+              <div class="headers">
+                <div class="heading1">
+                  <h1>Movies and Television Shows Review</h1>
                 </div>
-                <div class="parameter__area">
-                    <div class="form__item">
-                        <label class="form__item--label">Title</label>
-                        <input type="text"  class="input__title" name="title" required></input>
-                    </div>
-                    <div class="form__item">
-                        <label class="form__item--label">Year</label>
-                        <input type="number"  class="input__year" name="year"></input>
-                    </div>
-                     <button id="contact__submit" class="send-button">
-                        Submit
-                    </button>
-                </div>
+                <div class="heading2">
+                  <h2>An information service that provides artwork, 
+                      cast lists, and streaming availability for films and television shows.</h2>
+                </div>              
+              </div>
             </div>
         </div>
     </section>
 
-    <section id="results" class="Results">
+    <section id="parmsect" class="parnpmmsect">
         <div class="container">
             <div class="row">
-                <div class="scrnarea">
-              
-                    <div class="info">
-                        <div class="infoa">
-                        <div class="image">
-                            <img src="https://m.media-amazon.com/images/M/MV5BZGRiMDE1NTMtMThmZS00YjE4LWI1ODQtNjRkZGZlOTg2MGE1XkEyXkFqcGc@._V1_SX300.jpg"
-                        alt=" ">
-                        </div>
+
+              <div class="parbut__area">
+
+                  <div class="parameter__area">
+                    <div class="title__area">
+                      <div class="form__item">
+                          <label class="form__item--label">Title</label>
+                          <input type="text"  class="input__title" name="title" id="input__title" ></input>
+                      </div>
+
+                        <div class="form__item">
+                          <label class="form__item--label">Year</label>
+                          <input id="input__year" type="text"  class="input__year" 
+                              minlength="4" maxlength="4"  
+                            name="year"></input>
+                      </div>
                     </div>
-                    <div class="infob">
-                        <div class="title">
-                                The Fast and the Furious
-                        </div>
-                        <div class="cast">
-                                Cast: Vin Diesel, Paul Walker, Michelle Rodriguez
-                        </div>
 
-                        <div class="description">
-                            <h3>Description</h3>
-                            <p>
-                                Los Angeles police officer Brian O'Conner 
-                                must decide where his loyalty really lies 
-                                when he becomes enamored with the street 
-                                racing world he has been sent undercover 
-                                to end it.
-                            </p>
-                        </div>
+                    <div class="filler__area">
+                      <div class="filler__fld">
+                        <p class="filler__fld--text">Or</p>
+                      </div>
+                    </div>  
 
-                        <div class="infoa1">
+                    <div class="imdb__button-area">
+                          <div class="imdb_area">
+                            <div class="form__item">
+                              <label class="form__item--label">IMDb ID</label>
+                              <input type="text"  class="input__imdbid" name="imdbid" 
+                                  minlength="9" maxlength="10"
+                                id="input__imdbid" ></input>                
+                            </div> 
+                          </div>
 
-                            <div class="genre">
-                                Genre: Action, Crime, Thriller
-                            </div>
-
-                            <div class="release-date">
-                                Release date: 22 June 2001
-                            </div>
-
-                            <div class="ratdur">
-                                <div class="rate">
-                                    Rating: PG-13
-                                </div>
-                                <div class="duration">
-                                    Duration: 106 min
-                                </div>
-                            </div>
-
-                            <div class="language">
-                                Language: English, Spanish
-                            </div>
-
-                            <div class="director">
-                                Director: Rob Cohen
-                            </div>
-
-                            <div class="writer">
-                                Writer: Ken Li, Gary Scott Thompson, Erik Bergquist
-                            </div>
-
-                            <div class="imbdtype">
-                                <div class="imdb">
-                                    IMDb ID: tt0232500
-                                </div>
-                                <div class="type">
-                                    Type: movie
-                                </div>
-                            </div>
-                        </div>
-
+                        <div class="subrej__buttons">
+                            <button id="contact__submit" class="send-button"
+                                onclick="handleSubmit()">
+                                  Submit </button>
+                              <button id="param__reject" class="send-button"
+                                onclick="handleReset()">
+                                  Reset
+                              </button>
+                        </div>                   
                     </div>
-                </div>
+              </div>
             </div>
         </div>
+
+    </section>
+
+    <section id="results" class="Results">
+        <div class="container">
+          <div class="row">
+           
+            <div class="scrnarea">
+              <div class="info">
+                <div class="infoa">
+                  <div class="image">
+                    <img src="https://m.media-amazon.com/images/M/MV5BZGRiMDE1NTMtMThmZS00YjE4LWI1ODQtNjRkZGZlOTg2MGE1XkEyXkFqcGc@._V1_SX300.jpg" alt=" ">
+                  </div>
+                </div>
+                <div class="infob">
+                  <div class="infob__title">
+                    The Fast and the Furious
+                  </div>
+                  <div class="infob__cast">
+                    Cast: Vin Diesel, Paul Walker, Michelle Rodriguez
+                  </div>
+                  <div class="description">
+                    <h3>Description: </h3>
+                    <p class="description__text">
+                      Los Angeles police officer Brian O'Conner 
+                      must decide where his loyalty really lies 
+                      when he becomes enamored with the street 
+                      racing world he has been sent undercover 
+                      to end it.
+                    </p>
+                  </div>
+                  <div class="infoa1">
+                    <div class="genre">
+                      Genre: Action, Crime, Thriller
+                    </div>
+                    <div class="release__date">
+                      Release date: 22 June 2001
+                    </div>
+                    <div class="infoa1__ratdur">
+                      <div class="infoa1__rate">
+                        Rating: PG-13
+                      </div>
+                      <div class="infoa1__duration">
+                        Duration: 106 min
+                      </div>
+                    </div>
+                    <div class="infoa1__language">
+                      Language: English, Spanish
+                    </div>
+                    <div class="infoa1__director">
+                      Director: Rob Cohen
+                    </div>
+                    <div class="infoa1__writer">
+                      Writer: Ken Li, Gary Scott Thompson, Erik Bergquist
+                    </div>
+                    <div class="imbdtype">
+                      <div class="infoa1__imdb">
+                        IMDb ID: tt0232500 
+                      </div>
+                      <div class="infoa1__type">
+                        Type: movie
+                      </div>
+                    </div>
+                  </div>
+                </div>   
+              </div>  
+            </div>
+            
+        </div>
+      </div>
     </section>
 
     <footer>
         <div class="container">
           <div class="row">
-            <div class="discalimer">
-              <p> 2026 Movie Database. All rights reserved.</p>
+            <div class="disclaimer__area">
+
+              <div class="disclaimer">
+                <p>Disclaimer: This is a demo website for educational purposes only.</p>
+              </div>
+              <div class="copyright">
+                <p>Copyright &copy; 2026. All rights reserved.</p>
+              </div>
+
+              
             </div>
           </div> 
         </div>
